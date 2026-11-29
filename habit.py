@@ -21,7 +21,7 @@ class Habit:
     self.completed_date = []
 
   def complete(self):
-    """Check_off the habit now: remember the current date and time."""
+    """Check-off the habit now: remember the current date and time."""
     self.completed_date.append(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
 
   def __str__(self):

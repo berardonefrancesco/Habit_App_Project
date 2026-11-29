@@ -14,7 +14,7 @@ A **streak** is the number of consecutive periods (days or weeks) in which a hab
 ## Requirements
 
 - Python 3.9 or later
-- the packages in 'requirements.txt' ('questionary' and 'pytest')
+- the packages in `requirements.txt` ('questionary' and 'pytest')
 
 ## Installation
 ```
@@ -38,7 +38,14 @@ and use the arrow keys and Enter to choose an action:
 | Analyse | shows the analytics (see below) |
 | Exit | closes the app |
 
-On the first start the app loads **5 predefined habits** with 4 weeks of example data (see below). Data is saved in the file 'main.db' (SQLite), so it is kept between sessions. To start again from the example data, delete 'main.db'.
+On the first start the app loads **5 predefined habits** with 4 weeks of example data (see below). Data is saved in the file `main.db` (SQLite), so it is kept between sessions. To start again from the example data, delete `main.db`.
+
+### Analytics
+
+- list of all currently tracked habits
+- list of all habits with the same periodicity
+- longest run streak of all habits
+- longest run streak for a given habit
 
 ### Predefined habits
 

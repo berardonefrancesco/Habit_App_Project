@@ -12,7 +12,7 @@ def period_number(day,periodicity):
     return (day.toordinal() - 1) // 7 #weekly
 
 def longest_streak(dates,periodicity):
-    """Return the longest strak of consecutive periods with a completion."""
+    """Return the longest streak of consecutive periods with a completion."""
     numbers = sorted(set(period_number(d,periodicity) for d in dates))
     if not numbers:
         return 0 

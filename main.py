@@ -5,7 +5,7 @@ from analyse import (list_all_habits, habit_same_periodicity, calculate_habit_st
 from fixtures import load_predefined_habits
 
 def choose_habit(db, message):
-    """ASk the user to pick one of the existing habits. Return its name."""
+    """Ask the user to pick one of the existing habits. Return its name."""
     names = list_all_habits(db)
     if not names:
         print("There are no habits yet.")
@@ -66,7 +66,7 @@ def analyse_menu(db):
         print(list_all_habits(db))
     elif choice == "List of all habits with the same periodicity":
         periodicity = questionary.select(
-            "Whcih periodicity?", choices=["daily", "weekly"]).ask()
+            "Which periodicity?", choices=["daily", "weekly"]).ask()
         print(habit_same_periodicity(db,periodicity))
     elif choice == "Longest run streak of all habits":
         print(f"Longest streak: {calculate_max_streak(db)}")
