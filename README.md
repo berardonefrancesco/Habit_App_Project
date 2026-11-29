@@ -14,7 +14,7 @@ A **streak** is the number of consecutive periods (days or weeks) in which a hab
 ## Requirements
 
 - Python 3.9 or later
-- the packages in `requirements.txt` ('questionary' and 'pytest')
+- the packages in `requirements.txt` (`questionary` and `pytest`)
 
 ## Installation
 ```
