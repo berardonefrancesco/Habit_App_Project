@@ -23,7 +23,7 @@ class Habit:
     return f"{self.name}: {self.completed_date}"
 
   def store(self, db):
-    add_habit(db, self.name, self.periodicity)
+    add_habit(db, self.name, self.periodicity, self.creation_date)
 
   def add_event(self, db, date = None):
-    complete_habit(db, self.name, self.completed_date)
+    complete_habit(db, self.name, date)
