@@ -2,7 +2,7 @@ import questionary
 from db import get_db, delete_habit, get_all_habits
 from habit import Habit
 from analyse import (list_all_habits, habit_same_periodicity, calculate_habit_streak, calculate_max_streak)
-from fixture import load_predefined_habits
+from fixtures import load_predefined_habits
 
 def choose_habit(db, message):
     """ASk the user to pick one of the existing habits. Return its name."""
@@ -47,7 +47,7 @@ def delete_habit_menu(db):
     name = choose_habit(db, "Which habit do you want to delete?")
     if name is None:
         return
-    if questionary.confirm(f"Do you really want to delete the habit '{name}'?").ask()
+    if questionary.confirm(f"Do you really want to delete the habit '{name}'?").ask():
         delete_habit(db,name)
         print(f"Habit '{name}' deleted.")
 
@@ -66,7 +66,7 @@ def analyse_menu(db):
         print(list_all_habits(db))
     elif choice == "List of all habits with the same periodicity":
         periodicity = questionary.select(
-            "Whcih periodicity?", choices=["daily", "weekly"].ask()
+            "Whcih periodicity?", choices=["daily", "weekly"]).ask()
         print(habit_same_periodicity(db,periodicity))
     elif choice == "Longest run streak of all habits":
         print(f"Longest streak: {calculate_max_streak(db)}")
@@ -78,9 +78,9 @@ def analyse_menu(db):
 def cli():
     """Main loop of the habit tracker."""
     db = get_db()
-if not list_all_habits(db):
-    load_predefined_habits(db)
-    print("Loaded 5 predefined habits with 4 weeks of example data.")
+    if not list_all_habits(db):
+        load_predefined_habits(db)
+        print("Loaded 5 predefined habits with 4 weeks of example data.")
 
 while True:
     choice = questionary.select(
@@ -93,7 +93,7 @@ while True:
         complete_habit_menu(db)
     elif choice == "Delete habit":
         delete_habit_menu(db)
-    elif choice = "Analyse":
+    elif choice == "Analyse":
         analyse_menu(db)
     else:
         print("Bye")
