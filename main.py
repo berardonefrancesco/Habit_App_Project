@@ -62,7 +62,7 @@ def analyse_menu(db):
             "Longest run streak for a given habit",
         ]
     ).ask()
-    if choice == "List if all the currently tracked habits":
+    if choice == "List of all currently tracked habits":
         print(list_all_habits(db))
     elif choice == "List of all habits with the same periodicity":
         periodicity = questionary.select(
