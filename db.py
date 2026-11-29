@@ -32,7 +32,7 @@ def delete_habit(db,name):
     """Delete a habit and all its completion events."""
     cur = db.cursor()
     cur.execute("DELETE FROM tracker WHERE habitName=?",(name,))
-    cur.execture("DELETE FROM habit WHERE name=?",(name,))
+    cur.execute("DELETE FROM habit WHERE name=?",(name,))
     db.commit()
 
 def complete_habit(db, name, completion_date=None):

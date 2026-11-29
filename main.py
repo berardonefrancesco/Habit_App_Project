@@ -10,7 +10,7 @@ def choose_habit(db, message):
     if not names:
         print("There are no habits yet.")
         return None
-    return quesionary.select(message,choiecs=names).ask()
+    return questionary.select(message,choices=names).ask()
 
 def create_habit(db):
     """Ask for name and periodicity, then save a new habit."""
@@ -82,22 +82,22 @@ def cli():
         load_predefined_habits(db)
         print("Loaded 5 predefined habits with 4 weeks of example data.")
 
-while True:
-    choice = questionary.select(
-        "What do you want to do?",
-        choices=["Create habit", "Complete habit", "Delete habit", "Analyse", "Exit"]
-    ).ask()
-    if choice == "Create habit":
-        create_habit(db)
-    elif choice == "Complete habit":
-        complete_habit_menu(db)
-    elif choice == "Delete habit":
-        delete_habit_menu(db)
-    elif choice == "Analyse":
-        analyse_menu(db)
-    else:
-        print("Bye")
-        break
+    while True:
+        choice = questionary.select(
+            "What do you want to do?",
+            choices=["Create habit", "Complete habit", "Delete habit", "Analyse", "Exit"]
+        ).ask()
+        if choice == "Create habit":
+            create_habit(db)
+        elif choice == "Complete habit":
+            complete_habit_menu(db)
+        elif choice == "Delete habit":
+            delete_habit_menu(db)
+        elif choice == "Analyse":
+            analyse_menu(db)
+        else:
+            print("Bye")
+            break
 
 if __name__ == '__main__':
     cli()
