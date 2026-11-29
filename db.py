@@ -21,7 +21,7 @@ def create_tables(db):
     db.commit()
 
 def add_habit(db, name, periodicity,creation_date=None):
-    """Save a new habit. The creation date in 'now' if not given."""
+    """Save a new habit. The creation date is 'now' if not given."""
     if not creation_date:
         creation_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     cur = db.cursor()
